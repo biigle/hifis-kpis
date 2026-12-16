@@ -43,6 +43,7 @@ Returns all values recorded *after* `since` (remember to URL-encode `+` in time 
 | `unique_affiliations` | Number of different affiliations of all users. Affiliations are compared case-insensitively. Users without affiliation count as one additional affiliation. |
 | `file_size_tb` | Total size of all images and videos in TB (10^12 bytes), rounded to three decimals. |
 | `file_count` | Total number of images and videos. |
+| `datapoint_count` | Total number of image and video annotation labels. |
 
 ### Adding a recorder
 

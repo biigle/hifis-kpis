@@ -2,6 +2,7 @@
 
 use Biigle\Modules\HifisKpis\Recorders\ActiveUsers30d;
 use Biigle\Modules\HifisKpis\Recorders\ActiveUsersByAffiliation365d;
+use Biigle\Modules\HifisKpis\Recorders\DatapointCount;
 use Biigle\Modules\HifisKpis\Recorders\FileCount;
 use Biigle\Modules\HifisKpis\Recorders\FileSizeTB;
 use Biigle\Modules\HifisKpis\Recorders\UniqueAffiliations;
@@ -25,5 +26,6 @@ return [
         UniqueAffiliations::class,
         FileSizeTB::class,
         FileCount::class,
+        DatapointCount::class,
     ],
 ];
