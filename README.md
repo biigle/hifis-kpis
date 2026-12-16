@@ -38,10 +38,12 @@ Returns all values recorded *after* `since` (remember to URL-encode `+` in time 
 |---|---|
 | `total_users` | Total number of user accounts. |
 | `active_users_30d` | Number of users who were active during the 30 days before the recording. |
+| `active_users_365d_<affiliation>` | Number of users with the affiliation who were active during the 365 days before the recording. Affiliations: `awi`, `cispa`, `desy`, `dkfz`, `dlr`, `dzne`, `fzj`, `geomar`, `gfz`, `gsi`, `hzb`, `hzdr`, `hereon`, `hzi`, `hmgu`, `kit`, `mdc`, `ufz`. The affiliation is matched case-insensitively. |
+| `active_users_365d_external` | Number of users with any other or no affiliation who were active during the 365 days before the recording. |
 
 ### Adding a recorder
 
-Create a class that extends `Biigle\Modules\HifisKpis\Recorders\Recorder` and add it to the `recorders` array of the config (publish it with `php artisan vendor:publish --tag=config`). The type returned by `getType()` must be unique.
+Create a class that extends `Biigle\Modules\HifisKpis\Recorders\Recorder` and add it to the `recorders` array of the config (publish it with `php artisan vendor:publish --tag=config`). The `record()` method returns the recorded values keyed by their type. The types must be unique across all recorders.
 
 ## Developing
 

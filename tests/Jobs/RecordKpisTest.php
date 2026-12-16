@@ -49,6 +49,16 @@ class RecordKpisTest extends TestCase
         $this->assertEquals([1, 2], $values);
     }
 
+    public function testHandleMultipleValues()
+    {
+        Config::set('hifis_kpis.recorders', [TestRecorder::class, TestMultiRecorder::class]);
+        (new RecordKpis)->handle();
+
+        $values = DB::table('hifis_kpis')->orderBy('type')->pluck('value', 'type')->all();
+        $this->assertEquals(['a' => 2, 'b' => 3, 'test' => 1], $values);
+        $this->assertSame(1, DB::table('hifis_kpis')->distinct()->count('date'));
+    }
+
     public function testHandleNoRecorders()
     {
         Config::set('hifis_kpis.recorders', []);
@@ -61,13 +71,16 @@ class TestRecorder extends Recorder
 {
     public static $value = 1;
 
-    public function getType(): string
+    public function record(): array
     {
-        return 'test';
+        return ['test' => static::$value];
     }
+}
 
-    public function getValue(): float
+class TestMultiRecorder extends Recorder
+{
+    public function record(): array
     {
-        return static::$value;
+        return ['a' => 2, 'b' => 3];
     }
 }

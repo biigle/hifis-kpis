@@ -14,16 +14,19 @@ class RecordKpis extends Job
         // CSV row.
         $date = now()->utc()->toDateTimeString();
 
-        $rows = array_map(function (string $class) use ($date) {
+        $rows = [];
+        foreach (config('hifis_kpis.recorders', []) as $class) {
             /** @var Recorder $recorder */
             $recorder = app($class);
 
-            return [
-                'date' => $date,
-                'type' => $recorder->getType(),
-                'value' => $recorder->getValue(),
-            ];
-        }, config('hifis_kpis.recorders', []));
+            foreach ($recorder->record() as $type => $value) {
+                $rows[] = [
+                    'date' => $date,
+                    'type' => $type,
+                    'value' => $value,
+                ];
+            }
+        }
 
         if (!empty($rows)) {
             DB::table('hifis_kpis')->insert($rows);

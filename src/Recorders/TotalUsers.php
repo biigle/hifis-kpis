@@ -6,13 +6,8 @@ use Biigle\User;
 
 class TotalUsers extends Recorder
 {
-    public function getType(): string
+    public function record(): array
     {
-        return 'total_users';
-    }
-
-    public function getValue(): float
-    {
-        return User::count();
+        return ['total_users' => User::count()];
     }
 }

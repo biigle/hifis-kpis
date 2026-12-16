@@ -9,12 +9,7 @@ use TestCase;
 
 class ActiveUsers30dTest extends TestCase
 {
-    public function testGetType()
-    {
-        $this->assertSame('active_users_30d', (new ActiveUsers30d)->getType());
-    }
-
-    public function testGetValue()
+    public function testRecord()
     {
         Carbon::setTestNow(now()->startOfSecond());
         UserTest::create(['login_at' => null]);
@@ -22,6 +17,6 @@ class ActiveUsers30dTest extends TestCase
         UserTest::create(['login_at' => now()->subDays(30)]);
         UserTest::create(['login_at' => now()->subDay()]);
 
-        $this->assertSame(2.0, (new ActiveUsers30d)->getValue());
+        $this->assertEquals(['active_users_30d' => 2], (new ActiveUsers30d)->record());
     }
 }

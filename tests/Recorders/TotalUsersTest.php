@@ -8,16 +8,11 @@ use TestCase;
 
 class TotalUsersTest extends TestCase
 {
-    public function testGetType()
-    {
-        $this->assertSame('total_users', (new TotalUsers)->getType());
-    }
-
-    public function testGetValue()
+    public function testRecord()
     {
         UserTest::create();
         UserTest::create();
 
-        $this->assertSame(2.0, (new TotalUsers)->getValue());
+        $this->assertEquals(['total_users' => 2], (new TotalUsers)->record());
     }
 }

@@ -5,12 +5,9 @@ namespace Biigle\Modules\HifisKpis\Recorders;
 abstract class Recorder
 {
     /**
-     * Unique identifier of the KPI. This is also used as the column name in the CSV.
+     * Determine the current KPI values.
+     *
+     * @return array<string, float> Values keyed by their type. The types must be unique across all recorders.
      */
-    abstract public function getType(): string;
-
-    /**
-     * Determine the current KPI value.
-     */
-    abstract public function getValue(): float;
+    abstract public function record(): array;
 }
