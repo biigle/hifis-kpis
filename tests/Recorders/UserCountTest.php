@@ -2,17 +2,17 @@
 
 namespace Biigle\Tests\Modules\HifisKpis\Recorders;
 
-use Biigle\Modules\HifisKpis\Recorders\TotalUsers;
+use Biigle\Modules\HifisKpis\Recorders\UserCount;
 use Biigle\Tests\UserTest;
 use TestCase;
 
-class TotalUsersTest extends TestCase
+class UserCountTest extends TestCase
 {
     public function testRecord()
     {
         UserTest::create();
         UserTest::create();
 
-        $this->assertEquals(['total_users' => 2], (new TotalUsers)->record());
+        $this->assertEquals(['user_count' => 2], (new UserCount)->record());
     }
 }

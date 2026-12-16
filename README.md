@@ -26,7 +26,7 @@ Returns all values recorded *after* `since` (remember to URL-encode `+` in time 
     {
         "date": "2026-12-16T00:05:03+00:00",
         "values": {
-            "total_users": 1234
+            "user_count": 1234
         }
     }
 ]
@@ -36,7 +36,7 @@ Returns all values recorded *after* `since` (remember to URL-encode `+` in time 
 
 | Type | Description |
 |---|---|
-| `total_users` | Total number of user accounts. |
+| `user_count` | Total number of user accounts. |
 | `active_users_30d` | Number of users who were active during the 30 days before the recording. |
 | `active_users_365d_<affiliation>` | Number of users with the affiliation who were active during the 365 days before the recording. Affiliations: `awi`, `cispa`, `desy`, `dkfz`, `dlr`, `dzne`, `fzj`, `geomar`, `gfz`, `gsi`, `hzb`, `hzdr`, `hereon`, `hzi`, `hmgu`, `kit`, `mdc`, `ufz`. The affiliation is matched case-insensitively. |
 | `active_users_365d_external` | Number of users with any other or no affiliation who were active during the 365 days before the recording. |

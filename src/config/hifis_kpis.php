@@ -3,8 +3,8 @@
 use Biigle\Modules\HifisKpis\Recorders\ActiveUsers30d;
 use Biigle\Modules\HifisKpis\Recorders\ActiveUsersByAffiliation365d;
 use Biigle\Modules\HifisKpis\Recorders\FileSizeTB;
-use Biigle\Modules\HifisKpis\Recorders\TotalUsers;
 use Biigle\Modules\HifisKpis\Recorders\UniqueAffiliations;
+use Biigle\Modules\HifisKpis\Recorders\UserCount;
 
 return [
     /*
@@ -18,7 +18,7 @@ return [
     | must be unique.
     */
     'recorders' => [
-        TotalUsers::class,
+        UserCount::class,
         ActiveUsers30d::class,
         ActiveUsersByAffiliation365d::class,
         UniqueAffiliations::class,

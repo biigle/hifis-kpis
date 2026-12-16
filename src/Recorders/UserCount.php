@@ -4,10 +4,10 @@ namespace Biigle\Modules\HifisKpis\Recorders;
 
 use Biigle\User;
 
-class TotalUsers extends Recorder
+class UserCount extends Recorder
 {
     public function record(): array
     {
-        return ['total_users' => User::count()];
+        return ['user_count' => User::count()];
     }
 }

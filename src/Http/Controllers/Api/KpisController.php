@@ -25,7 +25,7 @@ class KpisController extends Controller
      *    {
      *       "date": "2026-12-16T00:05:03+00:00",
      *       "values": {
-     *          "total_users": 1234
+     *          "user_count": 1234
      *       }
      *    }
      * ]
