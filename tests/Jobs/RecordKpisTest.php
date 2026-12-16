@@ -20,7 +20,7 @@ class RecordKpisTest extends TestCase
 
     public function testHandle()
     {
-        Carbon::setTestNow('2026-12-16 00:00:03');
+        Carbon::setTestNow(Carbon::parse('2026-12-16 00:00:03', 'UTC'));
         (new RecordKpis)->handle();
 
         $row = DB::table('hifis_kpis')->first();
@@ -39,9 +39,9 @@ class RecordKpisTest extends TestCase
 
     public function testHandleMultipleRuns()
     {
-        Carbon::setTestNow('2026-12-16 00:00:03');
+        Carbon::setTestNow(Carbon::parse('2026-12-16 00:00:03', 'UTC'));
         (new RecordKpis)->handle();
-        Carbon::setTestNow('2026-12-16 12:00:00');
+        Carbon::setTestNow(Carbon::parse('2026-12-16 12:00:00', 'UTC'));
         TestRecorder::$value = 2;
         (new RecordKpis)->handle();
 
