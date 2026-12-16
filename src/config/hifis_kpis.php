@@ -3,6 +3,7 @@
 use Biigle\Modules\HifisKpis\Recorders\ActiveUsers30d;
 use Biigle\Modules\HifisKpis\Recorders\ActiveUsersByAffiliation365d;
 use Biigle\Modules\HifisKpis\Recorders\TotalUsers;
+use Biigle\Modules\HifisKpis\Recorders\UniqueAffiliations;
 
 return [
     /*
@@ -19,5 +20,6 @@ return [
         TotalUsers::class,
         ActiveUsers30d::class,
         ActiveUsersByAffiliation365d::class,
+        UniqueAffiliations::class,
     ],
 ];

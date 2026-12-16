@@ -40,6 +40,7 @@ Returns all values recorded *after* `since` (remember to URL-encode `+` in time 
 | `active_users_30d` | Number of users who were active during the 30 days before the recording. |
 | `active_users_365d_<affiliation>` | Number of users with the affiliation who were active during the 365 days before the recording. Affiliations: `awi`, `cispa`, `desy`, `dkfz`, `dlr`, `dzne`, `fzj`, `geomar`, `gfz`, `gsi`, `hzb`, `hzdr`, `hereon`, `hzi`, `hmgu`, `kit`, `mdc`, `ufz`. The affiliation is matched case-insensitively. |
 | `active_users_365d_external` | Number of users with any other or no affiliation who were active during the 365 days before the recording. |
+| `unique_affiliations` | Number of different affiliations of all users. Affiliations are compared case-insensitively. Users without affiliation count as one additional affiliation. |
 
 ### Adding a recorder
 

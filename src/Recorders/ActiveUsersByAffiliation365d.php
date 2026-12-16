@@ -33,10 +33,9 @@ class ActiveUsersByAffiliation365d extends Recorder
 
     public function record(): array
     {
-        // Affiliation is free text entered by users, so ignore case and surrounding
-        // whitespace. NULL must be coalesced because pluck() would turn the NULL key
-        // into '' and overwrite the count of empty affiliations.
-        $expression = "LOWER(TRIM(COALESCE(affiliation, '')))";
+        // NULL must be coalesced because pluck() would turn the NULL key into '' and
+        // overwrite the count of empty affiliations.
+        $expression = self::AFFILIATION_EXPRESSION;
 
         $counts = User::where('login_at', '>=', now()->subDays(365))
             ->selectRaw("{$expression} as affiliation, COUNT(*) as count")
