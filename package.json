@@ -1,0 +1,22 @@
+{
+  "name": "biigle-module",
+  "version": "0.0.1",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && php ../../../artisan vendor:publish --provider Biigle\\\\Modules\\\\Module\\\\ModuleServiceProvider --tag public --force",
+    "lint": "eslint src/resources/assets/js/"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.7",
+    "eslint": "^10.16.0",
+    "@eslint/js": "^9.0.0",
+    "eslint-plugin-vue": "^10.0.0",
+    "globals": "^16.0.0",
+    "laravel-vite-plugin": "^3.1.0",
+    "sass": "^1.15.2",
+    "vite": "^8.3.5",
+    "vite-plugin-externalize-dependencies": "^1.0.1"
+  },
+  "type": "module"
+}
