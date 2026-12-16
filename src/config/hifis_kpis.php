@@ -1,5 +1,6 @@
 <?php
 
+use Biigle\Modules\HifisKpis\Recorders\ActiveUsers30d;
 use Biigle\Modules\HifisKpis\Recorders\TotalUsers;
 
 return [
@@ -14,5 +15,6 @@ return [
     */
     'recorders' => [
         TotalUsers::class,
+        ActiveUsers30d::class,
     ],
 ];

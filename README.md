@@ -19,7 +19,7 @@ GET /api/v1/hifis-kpis?since=<ISO 8601 date or date-time>
 Authorization: Bearer <HIFIS_KPIS_TOKEN>
 ```
 
-Returns all values recorded *after* `since` (remember to URL-encode `+` in time zone offsets). Timestamps are returned in UTC:
+Returns all values recorded *after* `since` (remember to URL-encode `+` in time zone offsets). Timestamps are returned in UTC. Example:
 
 ```json
 [
@@ -37,6 +37,7 @@ Returns all values recorded *after* `since` (remember to URL-encode `+` in time 
 | Type | Description |
 |---|---|
 | `total_users` | Total number of user accounts. |
+| `active_users_30d` | Number of users who were active during the 30 days before the recording. |
 
 ### Adding a recorder
 
