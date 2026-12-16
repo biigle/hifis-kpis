@@ -4,16 +4,47 @@
 
 BIIGLE module for KPI tracking as a HIFIS service.
 
+KPI values are recorded daily at 00:05 by a scheduled job and are stored with the timestamp of the run. Each value is identified by its type. The values can be fetched as JSON from an API endpoint, e.g. by a CI/CD job that appends them to the CSV file in the HIFIS KPI repository.
+
 ## Installation
 
 1. Run `composer require biigle/hifis-kpis`.
-2. Run `php artisan vendor:publish --tag=public` to refresh the public assets of the modules. Do this for every update of this module.
+2. Run `php artisan migrate`.
+3. Set `HIFIS_KPIS_TOKEN` in the `.env` file to a random secret token.
+
+## Usage
+
+```
+GET /api/v1/hifis-kpis?since=<ISO 8601 date or date-time>
+Authorization: Bearer <HIFIS_KPIS_TOKEN>
+```
+
+Returns all values recorded *after* `since` (remember to URL-encode `+` in time zone offsets). Timestamps are returned in UTC:
+
+```json
+[
+    {
+        "date": "2026-12-16T00:05:03+00:00",
+        "values": {
+            "total_users": 1234
+        }
+    }
+]
+```
+
+### Recorded KPIs
+
+| Type | Description |
+|---|---|
+| `total_users` | Total number of user accounts. |
+
+### Adding a recorder
+
+Create a class that extends `Biigle\Modules\HifisKpis\Recorders\Recorder` and add it to the `recorders` array of the config (publish it with `php artisan vendor:publish --tag=config`). The type returned by `getType()` must be unique.
 
 ## Developing
 
 Take a look at the [development guide](https://github.com/biigle/core/blob/master/DEVELOPING.md) of the core repository to get started with the development setup.
-
-Want to develop a new module? Head over to the [biigle/module](https://github.com/biigle/module) template repository.
 
 ## Contributions and bug reports
 

@@ -1,12 +1,8 @@
 <?php
 
-$router->get('quotes', [
-   'middleware' => 'auth',
-   'as'   => 'quotes',
-   'uses' => 'QuotesController@index',
-]);
+use Biigle\Modules\HifisKpis\Http\Middleware\EnsureTokenIsValid;
 
-$router->get('quotes/new', [
-   'middleware' => 'auth',
-   'uses' => 'QuotesController@quote',
+$router->get('api/v1/hifis-kpis', [
+    'uses' => 'KpisController@index',
+    'middleware' => ['throttle:api', EnsureTokenIsValid::class],
 ]);

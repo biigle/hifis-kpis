@@ -4,19 +4,7 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - 'src/resources/assets/**'
-      - 'src/resources/scripts/**'
-      - 'src/public/**'
-      - 'package.json'
-      - 'package-lock.json'
   pull_request:
-    paths-ignore:
-      - 'src/resources/assets/**'
-      - 'src/resources/scripts/**'
-      - 'src/public/**'
-      - 'package.json'
-      - 'package-lock.json'
 
 jobs:
   test-module:
