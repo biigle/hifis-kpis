@@ -42,6 +42,7 @@ Returns all values recorded *after* `since` (remember to URL-encode `+` in time 
 | `active_users_365d_external` | Number of users with any other or no affiliation who were active during the 365 days before the recording. |
 | `unique_affiliations` | Number of different affiliations of all users. Affiliations are compared case-insensitively. Users without affiliation count as one additional affiliation. |
 | `file_size_tb` | Total size of all images and videos in TB (10^12 bytes), rounded to three decimals. |
+| `file_count` | Total number of images and videos. |
 
 ### Adding a recorder
 
