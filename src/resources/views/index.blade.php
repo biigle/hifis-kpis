@@ -10,8 +10,8 @@
 @endsection
 
 @push('scripts')
-{{vite_hot(base_path('vendor/biigle/module/hot'), ['src/resources/assets/js/main.js'], 'vendor/module')}}
+{{vite_hot(base_path('vendor/biigle/hifiskpis/hot'), ['src/resources/assets/js/main.js'], 'vendor/hifiskpis')}}
 @endpush
 @push('styles')
-{{vite_hot(base_path('vendor/biigle/module/hot'), ['src/resources/assets/sass/main.scss'], 'vendor/module')}}
+{{vite_hot(base_path('vendor/biigle/hifiskpis/hot'), ['src/resources/assets/sass/main.scss'], 'vendor/hifiskpis')}}
 @endpush
